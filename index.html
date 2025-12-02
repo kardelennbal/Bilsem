@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>KidoGenAI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Fredoka', 'cursive', 'sans-serif'],
+            },
+            colors: {
+              sugar: {
+                pink: '#FF5D8E',
+                blue: '#4DE8FF',
+                yellow: '#FFD93D',
+                purple: '#D580FF',
+                green: '#80FFDB',
+                orange: '#FF9E44',
+                red: '#FF4757',
+              }
+            },
+            boxShadow: {
+              'jelly': '0px 8px 0px 0px rgba(0,0,0,0.15)',
+              'jelly-sm': '0px 4px 0px 0px rgba(0,0,0,0.15)',
+              'jelly-active': '0px 0px 0px 0px rgba(0,0,0,0.15)',
+              'glow': '0 0 20px rgba(255, 255, 255, 0.8)',
+              'card': '8px 8px 0px 0px rgba(0,0,0,0.1)',
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'wiggle': 'wiggle 2s ease-in-out infinite',
+              'wiggle-more': 'wiggleMore 0.5s ease-in-out infinite',
+              'pop': 'pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'bounce-sm': 'bounceSm 2s infinite',
+              'blob': 'blob 10s infinite',
+              'gradient-x': 'gradient-x 10s ease infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              },
+              wiggle: {
+                '0%, 100%': { transform: 'rotate(-2deg)' },
+                '50%': { transform: 'rotate(2deg)' },
+              },
+              wiggleMore: {
+                '0%, 100%': { transform: 'rotate(-6deg)' },
+                '50%': { transform: 'rotate(6deg)' },
+              },
+              pop: {
+                '0%': { transform: 'scale(0.5)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              bounceSm: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-5px)' },
+              },
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              },
+              'gradient-x': {
+                '0%, 100%': {
+                  'background-size': '200% 200%',
+                  'background-position': 'left center'
+                },
+                '50%': {
+                  'background-size': '200% 200%',
+                  'background-position': 'right center'
+                },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Fredoka', sans-serif;
+        background-color: #FFF9C4;
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      
+      /* Fun Scrollbar */
+      ::-webkit-scrollbar {
+        width: 16px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FFF;
+        border-radius: 20px;
+        margin: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #FFD93D;
+        border-radius: 20px;
+        border: 4px solid #FFF;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FF9E44;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      .text-stroke {
+        -webkit-text-stroke: 2px #FFF;
+        text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+      }
+      
+      .text-stroke-sm {
+        -webkit-text-stroke: 1px #FFF;
+      }
+
+      /* 3D Button Press Effect Helper */
+      .btn-press:active {
+        transform: translateY(4px);
+        box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.15) !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
